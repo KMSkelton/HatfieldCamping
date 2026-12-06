@@ -1,5 +1,6 @@
 import html
 import logging
+from urllib.parse import quote_plus
 
 import resend
 
@@ -40,13 +41,25 @@ def send_admin_code(to: str, code: str):
           f"Owner login code: {code} (works for 10 minutes)")
 
 
-def send_confirmation(to: str, name: str, site: str, nights_text: str, cancel_url: str):
+def _directions():
+    """(html, text) blocks with the address and a Google Maps directions link, or ('', '') if unset."""
+    if not cfg.PROPERTY_ADDRESS:
+        return "", ""
+    url = "https://www.google.com/maps/dir/?api=1&destination=" + quote_plus(cfg.MAPS_DESTINATION)
+    addr = html.escape(cfg.PROPERTY_ADDRESS)
+    return (f'<p><b>Getting here</b><br>{addr}<br><a href="{url}">Get directions in Google Maps</a></p>',
+            f"\nGetting here:\n{cfg.PROPERTY_ADDRESS}\nDirections: {url}\n")
+
+
+def send_confirmation(to: str, name: str, site: str, nights_text: str, cancel_url: str, party_size: int | None = None):
     n, s, t = html.escape(name), html.escape(site), html.escape(nights_text)
+    dir_html, dir_text = _directions()
+    who = "" if party_size is None else f" for {party_size} camper{'s' if party_size != 1 else ''}"
     _send(to, f"You're booked: site {site}",
-          _wrap(f"<p>Hi {n}, you're all set.</p><p><b>Site {s}</b><br>{t}</p>"
+          _wrap(f"<p>Hi {n}, you're all set.</p><p><b>Site {s} {who}</b><br>{t}</p>" + dir_html +
                 f'<p>Plans changed? <a href="{cancel_url}">Cancel this reservation</a> '
                 f"so someone else can have the spot.</p>"),
-          f"Hi {name}, you're booked.\nSite {site}\n{nights_text}\n\nCancel: {cancel_url}")
+          f"Hi {name}, you're booked.\nSite {site}{who}\n{nights_text}\n{dir_text}\nCancel: {cancel_url}")
 
 
 def send_cancelled(to: str, name: str, site: str, nights_text: str, by_owner: bool):
