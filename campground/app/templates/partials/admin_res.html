@@ -1,0 +1,26 @@
+<section class="card" id="adminres">
+  <h2>Reservations</h2>
+  {% if not reservations %}
+    <p class="hint">Nobody has reserved yet.</p>
+  {% else %}
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Site</th><th>Nights</th><th>Guest</th><th>People</th><th></th></tr></thead>
+    <tbody>
+    {% for r in reservations %}
+      <tr>
+        <td>{{ r.label }}</td>
+        <td>{{ r.first_night.strftime('%a %b %-d') }}{% if r.n > 1 %} to {{ r.last_night.strftime('%a %b %-d') }}{% endif %}</td>
+        <td>{{ r.name }}<br><small>{{ r.email }}</small>{% if r.status == 'pending' %}<br><small class="pending">waiting for code</small>{% endif %}</td>
+        <td>{{ r.party_size }}</td>
+        <td><button type="button" class="btn small danger" hx-post="/admin/reservation/{{ r.id }}/cancel"
+          hx-vals='{"month": "{{ month }}"}' hx-confirm="Cancel this reservation and email the guest?"
+          hx-target="#adminres" hx-swap="outerHTML">Cancel</button></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</section>
+{% if oob %}{% include "partials/admin_cal.html" %}{% endif %}

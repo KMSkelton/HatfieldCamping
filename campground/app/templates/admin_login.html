@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Owner login{% endblock %}
+{% block body %}
+<section class="card narrow">
+  <h2>Owner desk</h2>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if stage == 'code' %}
+    <p>If that's the owner's address, a code is on its way. It works for 10 minutes.</p>
+    <form method="post" action="/admin/verify">
+      <label class="field">Code
+        <input class="code-input" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus>
+      </label>
+      <button class="btn" type="submit">Log in</button>
+    </form>
+    <p><a href="/admin">Start over</a></p>
+  {% else %}
+    <form method="post" action="/admin/login">
+      <label class="field">Owner email
+        <input name="email" type="email" required autocomplete="email" autofocus>
+      </label>
+      <button class="btn" type="submit">Email me a code</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

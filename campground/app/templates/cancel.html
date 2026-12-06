@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card narrow">
+{% if state == 'ask' %}
+  <h2>Cancel your reservation?</h2>
+  <p><b>{{ 'The RV pad' if r.label == 'RV' else 'Site ' ~ r.label }}</b>, {{ nights_text }}, under the name {{ r.name }}.</p>
+  <form method="post"><button class="btn danger" type="submit">Yes, cancel it</button></form>
+  <p><a href="/">Never mind, keep it</a></p>
+{% elif state == 'done' %}
+  <h2>Cancelled</h2>
+  <p>Your site is open for someone else. Thanks for letting us know.</p>
+  <a class="btn" href="/">Back to the map</a>
+{% else %}
+  <h2>That link has been used</h2>
+  <p>This reservation was already cancelled, or the link isn't right.</p>
+  <a class="btn" href="/">Back to the map</a>
+{% endif %}
+</section>
+{% endblock %}

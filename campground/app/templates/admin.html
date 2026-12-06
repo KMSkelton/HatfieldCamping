@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Owner desk{% endblock %}
+{% block body %}
+<div hx-headers='{"X-CSRF": "{{ csrf }}"}'>
+  <div class="admin-bar">
+    <h2>Owner desk</h2>
+    <button class="btn small ghost" hx-post="/admin/logout">Log out</button>
+  </div>
+  {% include "partials/admin_cal.html" %}
+  {% include "partials/admin_res.html" %}
+  {% include "partials/admin_sites.html" %}
+</div>
+<script>
+  document.body.addEventListener('htmx:responseError', function (e) {
+    if ([401, 403].indexOf(e.detail.xhr.status) !== -1) location.reload();
+  });
+</script>
+{% endblock %}

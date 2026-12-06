@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card narrow">
+{% if state == 'ask' %}
+  <h2>Check your email</h2>
+  <p>We sent a 6-digit code to <b>{{ r.email }}</b>. Your hold on <b>{{ 'the RV pad' if r.label == 'RV' else 'site ' ~ r.label }}</b> for {{ nights_text }} lasts {{ minutes }} minutes.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/verify/{{ r.id }}">
+    <label class="field">Your code
+      <input class="code-input" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus>
+    </label>
+    <button class="btn" type="submit">Confirm my site</button>
+  </form>
+  <p class="fine">No email? Check spam. If the hold runs out, head back to the map and pick the site again.</p>
+{% elif state == 'locked' %}
+  <h2>Too many wrong codes</h2>
+  <p>We released that hold. Head back to the map to start again.</p>
+  <a class="btn" href="/">Back to the map</a>
+{% else %}
+  <h2>{% if limited %}Slow down a little{% else %}That hold has ended{% endif %}</h2>
+  <p>{% if limited %}Too many attempts from this connection. Try again in a while.{% else %}The code timed out, or this reservation was already confirmed or released. Nothing was charged and nothing is held.{% endif %}</p>
+  <a class="btn" href="/">Back to the map</a>
+{% endif %}
+</section>
+{% endblock %}

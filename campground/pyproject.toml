@@ -1,0 +1,16 @@
+[project]
+name = "bigfoot-basecamp"
+version = "0.1.0"
+description = "Free weekend campground reservations"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "gunicorn>=22",
+    "itsdangerous>=2.2",
+    "jinja2>=3.1",
+    "psycopg[binary]>=3.2",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.9",
+    "resend>=2.0",
+    "uvicorn>=0.30",
+]

@@ -1,0 +1,69 @@
+<div id="mapbox"{% if map_oob %} hx-swap-oob="true"{% endif %}>
+  <section class="card">
+    <h2>Pick your dates</h2>
+    <p class="hint">Tap your first night, then your last night. One night? Just tap it once. Stays can be up to {{ max_nights }} nights.</p>
+    {% if note %}<p class="error" role="alert">{{ note }}</p>{% endif %}
+    <div class="months">
+      {% for m in months %}
+      <div class="month">
+        <h3>{{ m.label }}</h3>
+        <div class="grid">
+          {% for l in ['S','M','T','W','T','F','S'] %}<span class="dow" aria-hidden="true">{{ l }}</span>{% endfor %}
+          {% for week in m.weeks %}{% for d in week %}
+            {% if not d %}<span class="day blank"></span>
+            {% elif d in open_set %}<button type="button"
+              class="day open{% if start and start <= d <= last %} range{% endif %}{% if d == start or d == last %} sel{% endif %}"
+              hx-get="/stage?click={{ d.isoformat() }}{% if qs %}&amp;{{ qs }}{% endif %}"
+              hx-target="#mapbox" hx-swap="outerHTML"
+              aria-pressed="{{ 'true' if start and start <= d <= last else 'false' }}"
+              aria-label="{{ d.strftime('%A %B %-d') }}, {{ free[d] }} sites free">{{ d.day }}<small>{{ free[d] }} free</small></button>
+            {% else %}<span class="day off">{{ d.day }}</span>{% endif %}
+          {% endfor %}{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if sel %}
+    <p class="stay">Your stay: <b>{{ stay }}</b>
+      <button type="button" class="btn small ghost" hx-get="/stage" hx-target="#mapbox" hx-swap="outerHTML">Clear dates</button></p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>{% if sel %}{{ free_sites }} {{ 'site is' if free_sites == 1 else 'sites are' }} free for your dates{% else %}Sites{% endif %}</h2>
+    {% if not sel %}
+      <p class="hint">Choose your dates above. The map will then show which sites are free for every night of your stay.</p>
+    {% elif free_sites == 0 %}
+      <p class="error">No site is free for every one of those nights. Try fewer nights or different dates.</p>
+    {% else %}
+      <p class="hint">Tap a free site to reserve it.</p>
+    {% endif %}
+    <p class="map-hint">Swipe the map sideways to see every site, or use the list below it.</p>
+    <div class="map-scroll">
+      <div class="map">
+        <img src="/static/map.jpg" width="1376" height="768" alt="Illustrated map of Bigfoot Basecamp with numbered tent sites">
+        {% for s in sites %}
+          {% set st = state[s.id] %}
+          <button type="button" class="pin {{ st }}{% if s.id == site_id %} sel{% endif %}"
+            style="left:{{ s.x_pct }}%;top:{{ s.y_pct }}%"
+            {% if st == 'free' %}hx-get="/site/{{ s.id }}?{{ qs }}" hx-target="#panel" hx-swap="innerHTML show:top"{% else %}disabled{% endif %}
+            aria-label="{{ 'RV pad' if s.kind == 'rv' else 'Site ' ~ s.label }}, {{ {'free': 'free', 'taken': 'taken for your dates', 'closed': 'not open', 'idle': 'pick dates first'}[st] }}">{{ s.label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <ul class="legend">
+      <li><span class="pin free mini"></span> Free for your dates</li>
+      <li><span class="pin taken mini"></span> Taken (Bigfoot got there first)</li>
+      <li><span class="pin closed mini"></span> Not open</li>
+    </ul>
+    <h3>Or pick from the list</h3>
+    <ul class="sitelist">
+      {% for s in sites %}
+        {% set st = state[s.id] %}
+        <li><button type="button" class="chip {{ st }}{% if s.id == site_id %} sel{% endif %}"
+          {% if st == 'free' %}hx-get="/site/{{ s.id }}?{{ qs }}" hx-target="#panel" hx-swap="innerHTML show:top"{% else %}disabled{% endif %}>
+          {{ 'RV pad' if s.kind == 'rv' else 'Site ' ~ s.label }}: {{ {'free': 'free', 'taken': 'taken', 'closed': 'not open', 'idle': 'pick dates first'}[st] }}</button></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>

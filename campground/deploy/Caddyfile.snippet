@@ -1,0 +1,4 @@
+# Add this block to /etc/caddy/Caddyfile next to your existing sites, then: sudo systemctl reload caddy
+camp.kmskelton.com {
+    reverse_proxy localhost:8002
+}

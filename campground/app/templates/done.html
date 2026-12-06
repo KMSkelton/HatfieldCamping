@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="card narrow">
+  <h2>You're booked!</h2>
+  <p><b>{{ 'The RV pad' if r.label == 'RV' else 'Site ' ~ r.label }}</b><br>{{ nights_text }}<br>{{ r.party_size }} {{ 'person' if r.party_size == 1 else 'people' }}, under the name {{ r.name }}.</p>
+  <p>We emailed you a copy. If plans change, please cancel so someone else can have the spot:</p>
+  <p><a href="{{ cancel_url }}">Cancel this reservation</a></p>
+  <p class="fine">Save that link. It only appears here and in your email.</p>
+  <a class="btn" href="/">Back to the map</a>
+</section>
+{% endblock %}

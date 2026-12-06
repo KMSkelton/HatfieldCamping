@@ -1,0 +1,23 @@
+<section class="card" id="admincal"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <div class="cal-head">
+    <button type="button" class="btn small ghost" hx-get="/admin/cal?month={{ prev }}" hx-target="#admincal" hx-swap="outerHTML">Earlier</button>
+    <h2>{{ cal.label }}</h2>
+    <button type="button" class="btn small ghost" hx-get="/admin/cal?month={{ next }}" hx-target="#admincal" hx-swap="outerHTML">Later</button>
+  </div>
+  <p class="hint">Tap a day to open or close that night for every guest. A date means the night you sleep over.</p>
+  {% if note %}<p class="error" role="alert">{{ note }}</p>{% endif %}
+  <div class="grid admin-grid">
+    {% for l in ['S','M','T','W','T','F','S'] %}<span class="dow" aria-hidden="true">{{ l }}</span>{% endfor %}
+    {% for week in cal.weeks %}{% for d in week %}
+      {% if not d %}<span class="day blank"></span>
+      {% elif d < today %}<span class="day off">{{ d.day }}</span>
+      {% else %}<button type="button" class="day {{ 'open' if d in open_set else 'shut' }}"
+        hx-post="/admin/night" hx-vals='{"night": "{{ d.isoformat() }}", "month": "{{ month }}"}'
+        hx-target="#admincal" hx-swap="outerHTML"
+        aria-label="{{ d.strftime('%A %B %-d') }}, {{ 'open' if d in open_set else 'closed' }}">{{ d.day }}{% if d in open_set %}<small>{{ booked.get(d, 0) }} booked</small>{% endif %}</button>
+      {% endif %}
+    {% endfor %}{% endfor %}
+  </div>
+  <button type="button" class="btn small" hx-post="/admin/month-open" hx-vals='{"month": "{{ month }}"}'
+    hx-target="#admincal" hx-swap="outerHTML">Open every Friday and Saturday night in {{ cal.label }}</button>
+</section>

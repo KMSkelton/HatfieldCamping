@@ -1,0 +1,37 @@
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<h2>{{ 'RV pad' if site.kind == 'rv' else 'Site ' ~ site.label }}</h2>
+{% if not site.active %}
+  <p class="hint">This site isn't open for reservations yet.</p>
+{% elif not sel %}
+  <p class="hint">Pick your dates on the calendar first.</p>
+{% elif not site_free %}
+  <p class="hint">{{ 'The RV pad' if site.kind == 'rv' else 'Site ' ~ site.label }} isn't free for {{ stay }}. Pick another site on the map, or change your dates.</p>
+{% else %}
+<p class="stay"><b>{{ stay }}</b></p>
+<p class="hint">Fits up to {{ site.max_people }} people.</p>
+<form hx-post="/reserve" hx-target="#panel" hx-swap="innerHTML show:top">
+  <input type="hidden" name="site_id" value="{{ site.id }}">
+  <input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="start" value="{{ start_iso }}">
+  <input type="hidden" name="end" value="{{ end_iso }}">
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <label class="field">Your name
+    <input name="name" value="{{ form.get('name', '') }}" maxlength="80" required autocomplete="name">
+  </label>
+  <label class="field">Email (your code goes here)
+    <input name="email" type="email" value="{{ form.get('email', '') }}" maxlength="254" required autocomplete="email">
+  </label>
+  <label class="field">How many people?
+    <input name="party_size" type="number" min="1" max="{{ site.max_people }}" value="{{ form.get('party_size', 1) }}" required>
+  </label>
+  {% if needs_phrase %}
+  <label class="field">Camp password (ask the host)
+    <input name="phrase" autocomplete="off" required>
+  </label>
+  {% endif %}
+
+  <button class="btn" type="submit">Hold this site</button>
+  <p class="fine">We'll email a 6-digit code. Enter it within 10 minutes to lock in your spot.</p>
+</form>
+{% endif %}

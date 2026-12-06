@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<ol class="steps">
+  <li>Tap your first and last night on the calendar.</li>
+  <li>Tap a free site on the map.</li>
+  <li>Enter your details, then the code we email you.</li>
+</ol>
+{% if not nights %}
+<section class="card narrow">
+  <h2>No weekends are open yet</h2>
+  <p>The host hasn't opened any dates. Check back soon.</p>
+</section>
+{% else %}
+{% include "partials/mapbox.html" %}
+{% include "partials/panel_shell.html" %}
+{% endif %}
+{% endblock %}

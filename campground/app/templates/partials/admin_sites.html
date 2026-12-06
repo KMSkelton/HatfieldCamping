@@ -1,0 +1,13 @@
+<section class="card" id="adminsites">
+  <h2>Sites</h2>
+  <p class="hint">Closing a site stops new reservations. It doesn't cancel ones already made.</p>
+  <ul class="sitelist admin-sites">
+    {% for s in sites %}
+    <li>
+      <span>{{ 'RV pad' if s.kind == 'rv' else 'Site ' ~ s.label }}: <b>{{ 'open' if s.active else 'closed' }}</b></span>
+      <button type="button" class="btn small ghost" hx-post="/admin/site/{{ s.id }}/toggle"
+        hx-target="#adminsites" hx-swap="outerHTML">{{ 'Close it' if s.active else 'Open it' }}</button>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
