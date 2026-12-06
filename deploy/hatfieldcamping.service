@@ -1,0 +1,16 @@
+[Unit]
+Description=Gunicorn instance to serve Hatfield Camping reservations
+After=network.target postgresql.service
+StartLimitIntervalSec=0
+
+[Service]
+User=developer
+Group=developer
+WorkingDirectory=/home/developer/hatfieldcamping
+EnvironmentFile=/home/developer/hatfieldcamping/.env
+ExecStart=/home/developer/hatfieldcamping/.venv/bin/gunicorn -w 2 -k uvicorn.workers.UvicornWorker --bind 127.0.0.1:8002 app.main:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
