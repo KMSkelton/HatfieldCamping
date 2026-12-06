@@ -295,7 +295,7 @@ def reserve(request: Request, site_id: int = Form(...), token: str = Form(""), w
             return fail("Someone just grabbed that site for those dates. Pick your dates again to see what's left.")
 
         try:
-            mailer.send_code(email_l, code, HOLD_MINUTES)
+            mailer.send_code(email_l, code, HOLD_MINUTES, f"{cfg.BASE_URL}/verify/{rid}")
         except Exception:
             log.exception("could not send code email")
             c.execute("DELETE FROM reservations WHERE id = %s", (rid,))
