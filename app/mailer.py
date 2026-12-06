@@ -56,7 +56,7 @@ def send_confirmation(to: str, name: str, site: str, nights_text: str, cancel_ur
     dir_html, dir_text = _directions()
     who = "" if party_size is None else f" for {party_size} camper{'s' if party_size != 1 else ''}"
     _send(to, f"You're booked: site {site}",
-          _wrap(f"<p>Hi {n}, you're all set.</p><p><b>Site {s} {who}</b><br>{t}</p>" + dir_html +
+          _wrap(f"<p>Hi {n}, you're all set.</p><p><b>Site {s}{who}</b><br>{t}</p>" + dir_html +
                 f'<p>Plans changed? <a href="{cancel_url}">Cancel this reservation</a> '
                 f"so someone else can have the spot.</p>"),
           f"Hi {name}, you're booked.\nSite {site}{who}\n{nights_text}\n{dir_text}\nCancel: {cancel_url}")

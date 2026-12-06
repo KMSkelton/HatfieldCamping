@@ -345,7 +345,7 @@ def verify_post(request: Request, rid: uuid.UUID, code: str = Form("")):
                       "code_hash = NULL, cancel_hash = %s WHERE id = %s", (sha(token), rid))
             cancel_url = f"{cfg.BASE_URL}/cancel/{token}"
             try:
-                mailer.send_confirmation(r["email"], r["name"], r["label"], ntext, cancel_url, party_size=["party_size"])
+                mailer.send_confirmation(r["email"], r["name"], r["label"], ntext, cancel_url, party_size=r["party_size"])
             except Exception:
                 log.exception("could not send confirmation email")
             return render(request, "done.html", r=r, nights_text=ntext, cancel_url=cancel_url)
