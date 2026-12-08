@@ -4,7 +4,7 @@ A small, production-deployed web app for reserving numbered tent sites at a priv
 
 **Live:** https://camp.kmskelton.com
 
-**Stack:** Python 3.12, FastAPI, Jinja2 + HTMX, PostgreSQL 17 (Docker), psycopg 3, Gunicorn/Uvicorn, Caddy, systemd, Resend (email), uv.
+**Stack:** Python 3.12+, FastAPI, Jinja2 + HTMX, PostgreSQL 17 (Docker), psycopg 3, Gunicorn/Uvicorn, Caddy, systemd, Resend (email), uv.
 
 <!-- Add screenshots here once you have them, for example:
 ![Date picker and site map](docs/screenshots/map.png)
@@ -54,9 +54,9 @@ The owner wanted to share a property with friends the way a state park does: num
 | **Server-rendered HTML with HTMX, not a single-page app** | The UI is a handful of interactive fragments (calendar, map, form). HTMX gives partial page updates with no build step, no JSON API, and no client-side state to keep in sync. | React or Vue with a separate API, which would be much more machinery for the same result |
 | **Plain SQL through psycopg, no ORM** | Six tables, a few queries, and the interesting logic lives in constraints. Raw SQL keeps the behaviour visible. | SQLAlchemy |
 | **Rate limits stored in Postgres, not in memory** | Gunicorn runs two worker processes, so in-memory counters would each see half the traffic. A shared table gives one correct count. | An in-process dictionary, or adding Redis |
-| **One server, one database server, separate database per app** | Hetzner already hosts another project. The campground gets its own database and its own database user, so a bug in one app can't reach the other's data. | A new server or managed database for a few weekends of traffic |
+| **One server, one database server, separate database per app** | Hetzner already hosts another project. The campground gets its own database and its own non-superuser database role, so the campground's account can't read the other apps' data. (The reverse isn't true yet. See limitations.) | A new server or managed database for a few weekends of traffic |
 | **Caddy as the reverse proxy** | Automatic HTTPS certificates and a three-line config per site. | Nginx with a separate certificate tool |
-| **Secrets only in a git-ignored `.env`, loaded by systemd** | The same pattern as the owner's other deployed project. No credentials in the repository or the image. | Committing config, or a secrets service for a single server |
+| **Secrets only in a git-ignored `.env`** | Loaded by systemd in production and by python-dotenv for local runs. The same pattern as the owner's other deployed project. No credentials in the repository or the image. | Committing config, or a secrets service for a single server |
 | **The owner's address is shown only in the confirmation email** | The property's location isn't published on a public page. It goes to someone who has proven they own the inbox. | Putting the address on the site |
 
 ---
@@ -85,7 +85,7 @@ The owner wanted to share a property with friends the way a state park does: num
  └────────────────────┘
 ```
 
-systemd keeps the app running and restarts it on failure. The app only listens on localhost, and Postgres is only reachable from the server itself.
+systemd keeps the app running and restarts it on failure. The app only listens on localhost, and Postgres's port is bound to `127.0.0.1` so it is only reachable from the server itself. The apps on this server all connect to it over localhost.
 
 ## Data model
 
@@ -111,15 +111,15 @@ The main risk is automated reservations that tie up sites. The defenses are laye
 | Layer | Detail |
 |---|---|
 | Email proof | Every reservation needs a code delivered to the address given. Codes are 6 digits from `secrets.randbelow`, valid 10 minutes |
-| Codes stored hashed | HMAC-SHA256 keyed with the app secret and the reservation ID, compared in constant time. A database leak doesn't reveal usable codes |
+| Codes stored hashed | HMAC-SHA256 with the app secret as the key, computed over the reservation ID plus the code, and compared in constant time. A database leak alone doesn't reveal usable codes |
 | Wrong-guess limit | Five wrong codes release the hold |
 | Rate limits (per hour) | Reservations: 6 per IP, 3 per email. Code entry: 30 per IP. Cancellations: 30 per IP. Owner login: 5 per IP and 10 overall. Owner code entry: 20 per IP |
 | Honeypot field | A hidden form field that humans never fill in |
 | Minimum-time check | A signed, timestamped form token. A submission less than 3 seconds after the form loaded is rejected, and tokens expire after two hours |
-| Booking caps | At most 4 nights per stay and 2 sites per email per night |
-| Optional camp password | A shared word set in the environment. If set, guests must type it to reserve, which keeps strangers out entirely |
+| Booking caps | By default, at most 4 nights per stay and 2 sites per email per night (both configurable) |
+| Optional camp password | A shared word set in the environment. If set, guests must type it to reserve, so only people who were given it can book. Availability stays visible |
 | Owner login | Only one email address is accepted, and the response is identical whether or not the address matched, so the owner's email can't be probed |
-| Owner session | 8 hours, `Secure` and `SameSite=Lax` cookie, and a per-session CSRF token required on every state-changing request |
+| Owner session | 8 hours, `Secure` and `SameSite=Lax` cookie, and a per-session CSRF token required on every state-changing admin request |
 | Cancel links | A random token that is stored only as a hash. It appears once, on the confirmation page and in the email |
 | Client IP | The real client address is the last entry Caddy appends to `X-Forwarded-For`, because earlier entries can be spoofed |
 
@@ -151,6 +151,7 @@ docker run -d --name camp-dev-db -e POSTGRES_USER=campground \
 cp .env.example .env
 #   set DB_HOST=127.0.0.1, DB_NAME=campground, DB_USER=campground, DB_PASSWORD=dev,
 #   SESSION_SECRET_KEY=<any long random string>, OWNER_EMAIL=you@example.com, DEV=1
+#   (any non-empty DEV value turns dev mode on, including DEV=0)
 #   Leave RESEND_API_KEY empty: with DEV=1, emails are printed to the log instead of sent.
 
 # 3. Run
@@ -184,8 +185,13 @@ Stated plainly:
 
 - **No automated test suite yet.** The pure logic (date-range selection, night counting, the consecutive-night rules) was checked in isolation with scripted cases during development, and the whole flow was exercised by hand on the live server. These checks were not kept as a repeatable suite.
 - **Single server, no redundancy.** That's a deliberate fit for a site used a few weekends a year, with a documented rebuild path, but it is not highly available.
-- **Backups are manual.** A `pg_dump` command is documented, but there is no scheduled job or off-site copy yet.
-- **Rate-limit rows are pruned lazily.** Old events are deleted whenever a new check runs, which is fine at this volume.
+- **Backups are server-level only.** Hetzner server backups protect against losing the machine, but there is no scheduled `pg_dump` of the database and no off-site logical copy yet. A `pg_dump` command is documented.
+- **The database server is shared, and one app's account is over-privileged.** The campground uses its own non-superuser role, but another app on the same Postgres instance connects as the instance superuser, so a compromise of that app would reach every database. The fix is a normal role for that app and a separate admin role for maintenance. It hasn't been done yet.
+- **Rate-limit rows are pruned lazily.** Events older than a day are deleted whenever a new check runs, which is fine at this volume.
 - **Guests can't request a fresh code.** If a code expires, they start the reservation again.
 
-If this grew, the next steps would be: an automated test suite (pytest against a throwaway Postgres, with the double-booking race as a first test), scheduled off-site backups, a "resend my code" button, and a CI step that runs the tests before deploy.
+### Found and fixed during review
+
+While checking this README against reality, I found that the Postgres container published port 5432 on every network interface. A Hetzner cloud firewall appeared to block outside access, so the exposure was a single rule away from being real, and the logs showed password-guessing against it in early 2026. I switched every app on the server to connect over `127.0.0.1`, recreated the container with `-p 127.0.0.1:5432:5432`, and verified that the server now refuses connections on its own public address. Nothing was lost, and a fresh backup was taken before the change.
+
+If this grew, the next steps would be: an automated test suite (pytest against a throwaway Postgres, with the double-booking race as a first test), scheduled off-site database dumps, least-privilege database roles for every app, a "resend my code" button, and a CI step that runs the tests before deploy.
