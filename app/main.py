@@ -122,11 +122,27 @@ def taken_map(c) -> dict[date, set[int]]:
     return out
 
 
-def build_months(months: list[tuple[int, int]]) -> list[dict]:
-    cal = calendar.Calendar(firstweekday=6)
-    return [{"key": f"{y}-{m:02d}", "label": date(y, m, 1).strftime("%B %Y"),
-             "weeks": [[d if d.month == m else None for d in w] for w in cal.monthdatescalendar(y, m)]}
-            for y, m in months]
+def build_months(months: list[tuple[int, int]], only_weeks_with: set | None = None) -> list[dict]:
+    """Calendar grids. With only_weeks_with (the guest page), a month shows only the weeks that
+    contain an open night: one holiday weekend is one row, a fully open July is the whole month."""
+    sunday_first_calendar = calendar.Calendar(firstweekday=6)
+    month_grids = []
+    for year, month_number in months:
+        weeks_of_the_month = [
+            [day if day.month == month_number else None for day in week]
+            for week in sunday_first_calendar.monthdatescalendar(year, month_number)
+        ]
+        if only_weeks_with is not None:
+            weeks_of_the_month = [
+                week for week in weeks_of_the_month
+                if any(day in only_weeks_with for day in week if day)
+            ]
+        month_grids.append({
+            "key": f"{year}-{month_number:02d}",
+            "label": date(year, month_number, 1).strftime("%B %Y"),
+            "weeks": weeks_of_the_month,
+        })
+    return month_grids
 
 
 # ───────────────────────── guest pages ─────────────────────────
@@ -187,7 +203,7 @@ def stage_ctx(c, start_s, end_s, click_s, site_id: int | None) -> dict:
                 stay=nights_text(sel), qs=qs, sites=sites, state=state, site_id=site_id,
                 free_sites=sum(1 for v in state.values() if v == "free"),
                 free={n: len(active_ids - taken.get(n, set())) for n in nights},
-                months=build_months(months), max_nights=cfg.MAX_NIGHTS)
+                months=build_months(months, open_set), max_nights=cfg.MAX_NIGHTS)
 
 
 def panel_ctx(c, site_id: int, start: date | None, end: date | None, form: dict | None = None,

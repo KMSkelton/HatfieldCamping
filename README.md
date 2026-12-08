@@ -4,7 +4,7 @@ A small, production-deployed web app for reserving numbered tent sites at a priv
 
 **Live:** https://camp.kmskelton.com
 
-**Stack:** Python 3.13, FastAPI, Jinja2 + HTMX, PostgreSQL 17 (Docker), psycopg 3, Gunicorn/Uvicorn, Caddy, systemd, Resend (email), uv.
+**Stack:** Python 3.12, FastAPI, Jinja2 + HTMX, PostgreSQL 17 (Docker), psycopg 3, Gunicorn/Uvicorn, Caddy, systemd, Resend (email), uv.
 
 <!-- Add screenshots here once you have them, for example:
 ![Date picker and site map](docs/screenshots/map.png)
