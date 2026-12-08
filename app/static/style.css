@@ -113,13 +113,17 @@ button.day.open, button.day.shut { cursor: pointer; }
 .day.open.sel { background: var(--pine); color: var(--paper-light); border-style: solid; }
 .day.shut { border: 2px dotted var(--stone); opacity: .8; }
 .day.shut:hover { border-color: var(--ink); }
-/* Guest calendar only (.months): bigger numbers and "free" counts for phones. The admin calendar
-   keeps the original sizes because its "N booked" label is wider and would not fit. Cells are rounded
-   rectangles, not circles, because a circle only ~38px wide on a phone has no room for readable text. */
-.months .day { font-size: 1.25rem; line-height: 1.1; border-radius: 14px; aspect-ratio: auto; padding: .2rem 0; }
-.months .day.open { min-height: 3.6rem; }
-.months .day small { font-size: .75rem; }
-@media (max-width: 340px) { .months .day small { font-size: .68rem; } }
+/* Guest calendar only (.months): big, readable numbers and "free" counts. The text scales with the width
+   of the calendar (cqw = 1% of the .grid container's width, so it grows on laptops and stays safe on
+   phones). The first font-size in each pair is the fallback for old browsers that lack container units.
+   The admin calendar keeps the original sizes because its "N booked" label is wider and would not fit.
+   Cells are rounded rectangles, not circles: a circle ~38px wide on a phone has no room for readable text. */
+.months .grid { container-type: inline-size; }
+.months .day { font-size: 1.6rem; font-size: clamp(1.6rem, 8.5cqw, 3.2rem); line-height: 1.1;
+  border-radius: 14px; aspect-ratio: auto; padding: .2rem 0; }
+.months .day.open { min-height: 3.8rem; }
+.months .day small { font-size: .8rem; font-size: clamp(.8rem, 3.4cqw, 1.3rem); }
+@media (max-width: 340px) { .months .day small { font-size: .7rem; } }
 .cal-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .6rem; }
 .cal-head h2 { margin: 0; text-align: center; }
 .admin-grid { max-width: 560px; margin: 0 auto 1rem; }
