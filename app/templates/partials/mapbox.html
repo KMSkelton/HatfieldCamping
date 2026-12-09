@@ -42,7 +42,7 @@
     <div class="map-frame">
     <div class="map-scroll" data-focus="61">
       <div class="map">
-        <img src="/static/map.jpg" width="1376" height="768" alt="Illustrated map of Bigfoot Basecamp with numbered tent sites">
+        <img src="/static/map.jpg" width="1318" height="736" alt="Illustrated map of Bigfoot Basecamp with numbered tent sites">
         {% for s in sites %}
           {% set st = state[s.id] %}
           <button type="button" class="pin {{ st }}{% if s.id == site_id %} sel{% endif %}"
