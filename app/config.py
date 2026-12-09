@@ -24,7 +24,7 @@ ACCESS_PHRASE = os.getenv("ACCESS_PHRASE", "").strip()
 MAX_NIGHTS = int(os.getenv("MAX_NIGHTS", "4"))
 MAX_SITES_PER_EMAIL = int(os.getenv("MAX_SITES_PER_EMAIL", "2"))
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
-MAIL_FROM = os.getenv("MAIL_FROM", "Bigfoot Basecamp <camp@kmskelton.com>")
+MAIL_FROM = os.getenv("MAIL_FROM", "Fern Tangle Fold <camp@kmskelton.com>")
 # Shown only in the confirmation email. Optional; if blank the email has no directions block.
 PROPERTY_ADDRESS = os.getenv("PROPERTY_ADDRESS", "").strip()
 # What Google Maps navigates to. Defaults to the address; set to "lat,lng" if the address pins badly.

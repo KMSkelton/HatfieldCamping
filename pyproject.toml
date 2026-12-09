@@ -1,5 +1,5 @@
 [project]
-name = "bigfoot-basecamp"
+name = "fern-tangle-fold"
 version = "0.1.0"
 description = "Free weekend campground reservations"
 requires-python = ">=3.12"
