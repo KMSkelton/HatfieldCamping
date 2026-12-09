@@ -1,60 +1,217 @@
-KMSKELTON
-Projects
-About
-Contact
-Software Engineer — Available for Work
+<!DOCTYPE html>
+<html lang="en">
 
-KMSKELTON
-Full Stack / Python / Web
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KMSKELTON — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
 
-I build things that work. From FastAPI backends to HTMX-powered interfaces, I care about shipping software that's fast, readable, and actually solves the problem.
+<body>
 
-See My Work GitHub
-KMSKELTON.COM
+  <div class="livery-stripe"></div>
 
-# Python
+  <nav>
+    <a href="#" class="nav-logo">KMSKELTON</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-// JavaScript
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Software Engineer — Available for Work</p>
+      <h1 class="hero-name">KMSKELTON</h1>
+      <p class="hero-title">Full Stack / Python / Web</p>
+      <p class="hero-bio">
+        I build things that work. From FastAPI backends to HTMX-powered interfaces,
+        I care about shipping software that's fast, readable, and actually solves the problem.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See My Work</a>
+        <a href="https://github.com/KMSkelton" target="_blank" class="btn btn-secondary">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stack">
+        <div class="business-card">
+          <p class="card-line card-url">KMSKELTON.COM</p>
+          <p class="card-line card-python"># Python</p>
+          <p class="card-line card-js">// JavaScript</p>
+          <p class="card-line card-html">&lt;!-- Web Development --&gt;</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<!-- Web Development -->
+  <div class="divider"></div>
 
-01 / Projects
-Things I've Built
-Featured — Live
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-num">01 / Projects</span>
+      <h2 class="section-title">Things I've Built</h2>
+    </div>
 
-Platter Planner
-A web app for coordinating dietary restrictions and food preferences across events. Built with FastAPI, HTMX, PostgreSQL, and Tailwind. Real users, real data, real privacy considerations.
+    <div class="projects-grid">
 
-Live Site →
-Project
+      <div class="project-card featured">
+        <p class="project-label">Featured — Live</p>
+        <h3 class="project-name">Platter Planner</h3>
+        <p class="project-desc">
+          A web app for coordinating dietary restrictions and food preferences across events.
+          Built with FastAPI, HTMX, PostgreSQL, and Tailwind. Real users, real data,
+          real privacy considerations.
+        </p>
+        <div class="project-links">
+          <a href="https://pltrplnr.com" target="_blank" class="project-link">Live Site →</a>
+        </div>
+      </div>
 
-Hanalei Group Vacation Finder
-Ever tried to travel with a group of 8, with each person having their own "must haves"? I went through the popular short term rental sites and made this VRBO clone to help us decide. The backend is Python/FastAPI and I learned how to deploy to the same Hetzner server as the PLTRPLNR project as a cost saving measure. The React frontend is another Netlify-hosted project.
+      <div class="project-card">
+        <p class="project-label">Project</p>
+        <h3 class="project-name">Hanalei Group Vacation Finder</h3>
+        <p class="project-desc">
+          Ever tried to travel with a group of 8, with each person having their own "must haves"? 
+          I went through the popular short term rental sites and made this VRBO clone to help us decide.
+          The backend is Python/FastAPI and I learned how to deploy to the same Hetzner server as the PLTRPLNR project as a cost saving measure.
+          The React frontend is another Netlify-hosted project.  
+        </p>
+        <div class="project-links">
+          <a href="https://kms-hgvf.netlify.app/" class="project-link">View →</a>
+          <a href="https://github.com/KMSkelton/REACT-hanaleiGroupVacationFinder" class="project-link">GitHub →</a>
+        </div>
+      </div>
 
-View → GitHub →
-Project — Live
+      <div class="project-card">
+        <p class="project-label">Project — Live</p>
+        <h3 class="project-name">Fern Tangle Fold</h3>
+        <p class="project-desc">
+          A free, state-park-style reservation system for a private campground. Guests pick their
+          nights, see which numbered sites on an illustrated map are free for the whole stay, and
+          confirm with a one-time code emailed to them: no accounts, and bots can't hold sites.
+          Double-booking is prevented by a database constraint, and the owner opens dates from a
+          private calendar. FastAPI, HTMX, and PostgreSQL, deployed on the same Hetzner server as
+          Platter Planner with Caddy, systemd, and a one-command deploy and rollback script.
+        </p>
+        <div class="project-links">
+          <a href="https://camp.kmskelton.com" target="_blank" class="project-link">Live Site →</a>
+          <!-- <a href="https://github.com/KMSkelton/REPO-NAME" target="_blank" class="project-link">GitHub →</a> -->
+        </div>
+      </div>
 
-Fern Tangle Fold
-A free, state-park-style reservation system for a private campground. Guests pick their nights, see which numbered sites on an illustrated map are free for the whole stay, and confirm with a one-time code emailed to them: no accounts, and bots can't hold sites. Double-booking is prevented by a database constraint, and the owner opens dates from a private calendar. FastAPI, HTMX, and PostgreSQL, deployed on the same Hetzner server as Platter Planner with Caddy, systemd, and a one-command deploy and rollback script.
+      <!-- <div class="project-card">
+        <p class="project-label">For Fun</p>
+        <h3 class="project-name">Goofy Project</h3>
+        <p class="project-desc">
+          Something you built because it sounded fun. These are often the most
+          interesting things on a portfolio — they show what you care about when
+          nobody's telling you what to build.
+        </p>
+        <div class="project-links">
+          <a href="#" class="project-link">View →</a>
+        </div>
+      </div> -->
 
-Live Site →
-02 / About
-The Person
-For the past four years I've been building and maintaining software that runs on commercial fishing vessels and NOAA science boats in the Pacific. The applications I work on collect bycatch and species data that feeds directly into federal fisheries management — the kind of data that ends up in regulatory decisions and, occasionally, Supreme Court cases.
+    </div>
+  </section>
 
-That means the software has to work. Not "works on my machine" works — works on a ruggedized tablet in rough water, maintained by people who are counting fish, not debugging Python.
+  <div class="divider"></div>
 
-I also have a master's in Public History from WSU, which I earned the hard way. It's why I write documentation people actually read, think carefully about what data means before moving it between systems, and communicate clearly with people who aren't engineers.
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-num">02 / About</span>
+      <h2 class="section-title">The Person</h2>
+    </div>
 
-Location Greater Seattle Area
-Focus Full Stack / Backend / Python
-Currently Sr. Engineer @ NOAA via T&T Consulting
-Open To Full Time & Contract
-GitHub @KMSkelton
-LinkedIn /in/kristopherskelton
-Let's Talk.
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          For the past four years I've been building and maintaining software that runs
+          on commercial fishing vessels and NOAA science boats in the Pacific. The
+          applications I work on collect bycatch and species data that feeds directly
+          into federal fisheries management — the kind of data that ends up in regulatory
+          decisions and, occasionally, Supreme Court cases.
+        </p>
+        <p>
+          That means the software has to work. Not "works on my machine" works — works
+          on a ruggedized tablet in rough water, maintained by people who are counting
+          fish, not debugging Python.
+        </p>
+        <p>
+          I also have a master's in Public History from WSU, which I earned the hard way.
+          It's why I write documentation people actually read, think carefully about what
+          data means before moving it between systems, and communicate clearly with people
+          who aren't engineers.
+        </p>
+      </div>
 
-Open to new opportunities
+      <div class="about-facts">
+        <div class="fact-row">
+          <span class="fact-label">Location</span>
+          <span class="fact-value">Greater Seattle Area</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Focus</span>
+          <span class="fact-value">Full Stack / Backend / Python</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Currently</span>
+          <span class="fact-value">Sr. Engineer @ NOAA via T&T Consulting</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Open To</span>
+          <span class="fact-value">Full Time &amp; Contract</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">GitHub</span>
+          <span class="fact-value"><a href="https://github.com/KMSkelton" target="_blank">@KMSkelton</a></span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">LinkedIn</span>
+          <span class="fact-value"><a href="https://linkedin.com/in/kristopherskelton"
+              target="_blank">/in/kristopherskelton</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-Contact Me → LinkedIn → GitHub → Platter Planner →
-© 2026 KMSKELTON KMSKELTON.COM
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <!-- Hidden form for Netlify to detect at deploy time -->
+    <form name="contact-form" netlify-honeypot="bot-field" data-netlify="true" hidden>
+      <input type="hidden" name="form-name" value="contact-form">
+      <input name="bot-field">
+      <input name="name" type="text">
+      <input name="email" type="email">
+      <textarea name="message"></textarea>
+    </form>
+
+    <div class="footer-inner">
+      <p class="footer-headline">Let's Talk.</p>
+      <p class="footer-sub">Open to new opportunities</p>
+      <div class="footer-links">
+        <a href="contact.html" class="footer-link">Contact Me →</a>
+        <a href="https://linkedin.com/in/kristopherskelton" target="_blank" class="footer-link">LinkedIn →</a>
+        <a href="https://github.com/KMSkelton" target="_blank" class="footer-link">GitHub →</a>
+        <a href="https://pltrplnr.com" target="_blank" class="footer-link">Platter Planner →</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 KMSKELTON</span>
+        <span>KMSKELTON.COM</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
