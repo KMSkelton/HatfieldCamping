@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parent.parent
 # Positions are % of map.jpg (1318 x 736). RV starts closed because RV parking isn't confirmed.
 # Seeding never overwrites an existing row, so moving a pin on a live database needs an UPDATE (see deploy/move_pins.sql).
 SEED_SITES = [
-    ("1", "tent", 49.85, 22.69, 1),
-    ("2", "tent", 47.88, 66.03, 2),
-    ("3", "tent", 51.06, 71.06, 3),
-    ("4", "tent", 84.75, 51.22, 4),
-    ("5", "tent", 78.07, 61.68, 5),
-    ("6", "tent", 89.61, 64.40, 6),
-    ("7", "tent", 79.14, 73.23, 7),
-    ("8", "tent", 87.33, 73.37, 8),
+    ("1", "tent", 49.85, 28.67, 1),
+    ("2", "tent", 51.37, 66.03, 2),
+    ("3", "tent", 54.55, 71.06, 3),
+    ("4", "tent", 88.24, 51.22, 4),
+    ("5", "tent", 74.58, 61.68, 5),
+    ("6", "tent", 93.10, 64.40, 6),
+    ("7", "tent", 82.63, 73.23, 7),
+    ("8", "tent", 90.82, 73.37, 8),
     ("RV", "rv", 58.27, 16.30, 9),
 ]
 
