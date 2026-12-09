@@ -39,7 +39,8 @@
       <p class="hint">Tap a free site to reserve it.</p>
     {% endif %}
     <p class="map-hint">Swipe the map sideways to see every site, or use the list below it.</p>
-    <div class="map-scroll">
+    <div class="map-frame">
+    <div class="map-scroll" data-focus="61">
       <div class="map">
         <img src="/static/map.jpg" width="1376" height="768" alt="Illustrated map of Bigfoot Basecamp with numbered tent sites">
         {% for s in sites %}
@@ -50,6 +51,19 @@
             aria-label="{{ 'RV pad' if s.kind == 'rv' else 'Site ' ~ s.label }}, {{ {'free': 'free', 'taken': 'taken for your dates', 'closed': 'not open', 'idle': 'pick dates first'}[st] }}">{{ s.label }}</button>
         {% endfor %}
       </div>
+    </div>
+    <div class="swipe-hint" aria-hidden="true" hidden>
+      <svg viewBox="-15 0 190 96" width="140" height="71" focusable="false">
+        <g class="swipe-arrows" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 44 H-8 M4 31 L-10 44 L4 57"/>
+          <path d="M138 44 H168 M154 31 L168 44 L154 57"/>
+        </g>
+        <g class="swipe-hand" stroke-linejoin="round" stroke-linecap="round">
+          <path class="hand-fill" d="M71 18 a9 9 0 0 1 18 0 V50 h2 a8 8 0 0 1 8 -2 a8 8 0 0 1 8 4 a8 8 0 0 1 8 2 c5 1 7 4 7 9 V74 c0 10 -7 18 -17 18 H80 c-9 0 -14 -5 -19 -12 L51 66 a7 7 0 0 1 10 -9 l10 9 Z"/>
+          <path d="M89 50 V62 M97 50 V62 M105 54 V62" fill="none"/>
+        </g>
+      </svg>
+    </div>
     </div>
     <ul class="legend">
       <li><span class="pin free mini"></span> Free for your dates</li>
@@ -66,4 +80,26 @@
       {% endfor %}
     </ul>
   </section>
+  <script>
+    (function () {
+      /* Start the map where the campsites are, and show a "swipe" hint until the guest swipes it. */
+      var scroller = document.querySelector('#mapbox .map-scroll');
+      var hint = document.querySelector('#mapbox .swipe-hint');
+      if (!scroller) return;
+      var mapWidth = scroller.scrollWidth, viewWidth = scroller.clientWidth;
+      var maxScroll = mapWidth - viewWidth;
+      if (maxScroll <= 0) return;                       /* the whole map fits (laptop): nothing to swipe */
+      var focusPercent = parseFloat(scroller.getAttribute('data-focus')) || 0;
+      var startScroll = Math.max(0, Math.min(maxScroll, mapWidth * focusPercent / 100 - viewWidth / 2));
+      scroller.scrollLeft = startScroll;
+      if (!hint || window.swipeHintDismissed) return;   /* they already swiped once on this visit */
+      hint.hidden = false;
+      scroller.addEventListener('scroll', function dismissOnSwipe() {
+        if (Math.abs(scroller.scrollLeft - startScroll) < 12) return;   /* ignore our own positioning */
+        window.swipeHintDismissed = true;
+        hint.classList.add('gone');
+        scroller.removeEventListener('scroll', dismissOnSwipe);
+      });
+    })();
+  </script>
 </div>

@@ -129,6 +129,21 @@ button.day.open, button.day.shut { cursor: pointer; }
 .admin-grid { max-width: 560px; margin: 0 auto 1rem; }
 
 /* ── Map and pins ── */
+.map-frame { position: relative; }
+.swipe-hint {
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 3;
+  pointer-events: none;  /* never blocks a tap on a pin underneath */
+  padding: .3rem .7rem .15rem; border: 3px solid var(--ink); border-radius: 16px;
+  background: rgba(250, 243, 222, .88); box-shadow: 2px 3px 0 rgba(59,42,26,.4); line-height: 0;
+  transition: opacity .35s;
+}
+.swipe-hint[hidden] { display: none; }
+.swipe-hint.gone { opacity: 0; }
+.swipe-hint svg { stroke: var(--ink); stroke-width: 4; overflow: visible; }
+.swipe-hint .hand-fill { fill: var(--paper-light); }
+.swipe-hand { animation: swipe-nudge 1.8s ease-in-out infinite; }
+@keyframes swipe-nudge { 0%, 100% { transform: translateX(-14px); } 50% { transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { .swipe-hand { animation: none; } }
 .map-scroll { overflow-x: auto; border: 3px solid var(--ink); border-radius: var(--wobble); background: var(--paper); }
 .map { position: relative; min-width: 760px; line-height: 0; }
 .map img { width: 100%; height: auto; display: block; }
