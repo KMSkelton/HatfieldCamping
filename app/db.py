@@ -7,18 +7,17 @@ from .config import DB_CONN
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Positions are % of map.jpg (1318 x 736). RV starts closed because RV parking isn't confirmed.
-# Seeding never overwrites an existing row, so moving a pin on a live database needs an UPDATE (see deploy/move_pins.sql).
+# Positions are % of map.jpg (1376 x 768). RV starts closed because RV parking isn't confirmed.
 SEED_SITES = [
-    ("1", "tent", 49.85, 22.69, 1),
-    ("2", "tent", 47.88, 66.03, 2),
-    ("3", "tent", 51.06, 71.06, 3),
-    ("4", "tent", 84.75, 51.22, 4),
-    ("5", "tent", 78.07, 61.68, 5),
-    ("6", "tent", 89.61, 64.40, 6),
-    ("7", "tent", 79.14, 73.23, 7),
-    ("8", "tent", 87.33, 73.37, 8),
-    ("RV", "rv", 58.27, 16.30, 9),
+    ("1", "tent", 45.93, 32.81, 1),
+    ("2", "tent", 48.11, 62.50, 2),
+    ("3", "tent", 47.09, 68.23, 3),
+    ("4", "tent", 84.66, 51.04, 4),
+    ("5", "tent", 78.13, 61.59, 5),
+    ("6", "tent", 89.53, 64.32, 6),
+    ("7", "tent", 79.07, 73.18, 7),
+    ("8", "tent", 87.72, 73.44, 8),
+    ("RV", "rv", 59.23, 28.00, 9),
 ]
 
 

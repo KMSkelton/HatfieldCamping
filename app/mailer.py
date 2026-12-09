@@ -22,22 +22,22 @@ def _wrap(inner: str) -> str:
     return (
         '<div style="font-family:Georgia,serif;max-width:480px;margin:auto;padding:24px;'
         'background:#F4E9C8;border:3px solid #3B2A1A;color:#3B2A1A">'
-        '<h2 style="margin:0 0 12px">Fern Tangle Fold</h2>' + inner + "</div>"
+        '<h2 style="margin:0 0 12px">Bigfoot Basecamp</h2>' + inner + "</div>"
     )
 
 
 def send_code(to: str, code: str, minutes: int = 10, verify_url: str = ""):
     link_html = f'<p><a href="{verify_url}">Open your reservation to enter the code</a></p>' if verify_url else ""
     link_text = f"\nEnter it here: {verify_url}" if verify_url else ""
-    _send(to, f"Your Fern Tangle Fold code: {code}",
+    _send(to, f"Your Bigfoot Basecamp code: {code}",
           _wrap(f'<p>Enter this code to confirm your campsite:</p>'
                 f'<p style="font-size:34px;letter-spacing:6px;font-weight:bold">{code}</p>'
                 + link_html +
                 f"<p>It works for {minutes} minutes. If you didn't ask for it, ignore this email.</p>"),
-          f"Your Fern Tangle Fold code is {code}. It works for {minutes} minutes.{link_text}")
+          f"Your Bigfoot Basecamp code is {code}. It works for {minutes} minutes.{link_text}")
 
 def send_admin_code(to: str, code: str):
-    _send(to, f"Fern Tangle Fold owner login code: {code}",
+    _send(to, f"Basecamp owner login code: {code}",
           _wrap(f'<p>Owner login code:</p><p style="font-size:34px;letter-spacing:6px;'
                 f'font-weight:bold">{code}</p><p>Works for 10 minutes.</p>'),
           f"Owner login code: {code} (works for 10 minutes)")

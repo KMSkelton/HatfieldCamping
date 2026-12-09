@@ -42,7 +42,7 @@
     <div class="map-frame">
     <div class="map-scroll" data-focus="61">
       <div class="map">
-        <img src="/static/map.jpg" width="1318" height="736" alt="Illustrated map of Fern Tangle Fold with numbered tent sites">
+        <img src="/static/map.jpg" width="1376" height="768" alt="Illustrated map of Bigfoot Basecamp with numbered tent sites">
         {% for s in sites %}
           {% set st = state[s.id] %}
           <button type="button" class="pin {{ st }}{% if s.id == site_id %} sel{% endif %}"
@@ -67,7 +67,7 @@
     </div>
     <ul class="legend">
       <li><span class="pin free mini"></span> Free for your dates</li>
-      <li><span class="pin taken mini"></span> Taken (already claimed)</li>
+      <li><span class="pin taken mini"></span> Taken (Bigfoot got there first)</li>
       <li><span class="pin closed mini"></span> Not open</li>
     </ul>
     <h3>Or pick from the list</h3>
