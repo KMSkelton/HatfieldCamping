@@ -227,6 +227,12 @@ def index(request: Request):
     return render(request, "index.html", ctx, map_oob=False, panel_oob=False)
 
 
+@app.get("/faq", response_class=HTMLResponse)
+def faq(request: Request):
+    """Static page of campground expectations (bathrooms, water, fires, and so on). No database needed."""
+    return render(request, "faq.html")
+
+
 @app.get("/stage", response_class=HTMLResponse)
 def stage(request: Request, click: str | None = None, start: str | None = None, end: str | None = None):
     """A date was tapped: redraw calendar + map, and reset the reservation panel."""
