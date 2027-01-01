@@ -1,4 +1,4 @@
-# Bigfoot Basecamp: campground reservations
+# Fantastic Forest: campground reservations
 
 A small, production-deployed web app for reserving numbered tent sites at a private campground that opens a few weekends each summer. Guests need no account. They pick dates, tap a site on an illustrated map, and confirm with a 6-digit code sent to their email. The owner runs availability from a private calendar.
 
